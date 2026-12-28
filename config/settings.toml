@@ -1,0 +1,16 @@
+[llm]
+provider = "google"
+model_id = "gemini-3.5-flash-lite"
+
+[timeouts]
+request_timeout_seconds = 15
+retry_count = 2
+
+[recording]
+max_recording_length_seconds = 120
+
+[memory]
+history_length = 10
+
+[logging]
+level = "INFO"

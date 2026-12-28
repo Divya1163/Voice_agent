@@ -26,6 +26,19 @@ Copy-Item .env.example .env
 Fill in `.env` only when credentials are needed; automated tests do not use
 real API keys.
 
+The connection check uses the configured Gemini model metadata endpoint and
+ElevenLabs user-info endpoint; it does not generate audio or submit transcript
+text. Run it after adding `GEMINI_API_KEY` and `ELEVENLABS_API_KEY` to `.env`:
+
+```powershell
+python -m scripts.check_connections
+```
+
+Runtime limits and the configurable LLM model ID are in
+[`config/settings.toml`](config/settings.toml). Gemini free-tier inputs may be
+used by Google to improve its products, so use invented test data only until
+moving to the paid tier.
+
 ## Check
 
 ```powershell
